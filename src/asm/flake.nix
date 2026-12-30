@@ -1,24 +1,31 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     systems.url = "github:nix-systems/default";
   };
 
   outputs =
     {
       self,
-      nixpkgs,
+      multiverse,
       systems,
     }:
     let
       name = "asm";
-      eachSystem = nixpkgs.lib.genAttrs (import systems);
+      eachSystem =
+        f:
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f system;
+          }) (import systems)
+        );
     in
     {
       packages = eachSystem (
         system:
         let
-          pkgs = import nixpkgs { inherit system; };
+          pkgs = multiverse.multiverse.${system}.tip;
           arch = builtins.elemAt (builtins.split "-" system) 0;
         in
         {

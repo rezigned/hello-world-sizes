@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     systems.url = "github:nix-systems/default";
 
     # Relative path requires Nix 2.26+. (See https://nix.dev/manual/nix/2.28/release-notes/rl-2.26)
@@ -11,74 +11,71 @@
     asm = {
       url = "path:./src/asm";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     c = {
       url = "path:./src/c";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     cpp = {
       url = "path:./src/cpp";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     crystal = {
       url = "path:./src/crystal";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     go = {
       url = "path:./src/go";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     nim = {
       url = "path:./src/nim";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     odin = {
       url = "path:./src/odin";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     rust = {
       url = "path:./src/rust";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
-        rust-overlay = {
-          url = "github:oxalica/rust-overlay";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
+        rust-overlay.url = "github:oxalica/rust-overlay";
       };
     };
     v = {
       url = "path:./src/v";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
     zig = {
       url = "path:./src/zig";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        multiverse.follows = "multiverse";
         systems.follows = "systems";
       };
     };
@@ -87,7 +84,7 @@
   outputs =
     inputs@{
       self,
-      nixpkgs,
+      multiverse,
       systems,
       ...
     }:
@@ -108,12 +105,14 @@
       # Function to generate attributes for each system
       eachSystem =
         f:
-        nixpkgs.lib.genAttrs (import systems) (
-          system:
-          f {
-            system = system;
-            pkgs = import nixpkgs { inherit system; };
-          }
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f {
+              system = system;
+              pkgs = multiverse.multiverse.${system}.tip;
+            };
+          }) (import systems)
         );
 
       # Generate packages for each language and system

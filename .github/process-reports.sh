@@ -14,10 +14,10 @@ METRICS=${METRICS:-"binary_size memory_usage"}
 # Ensure directories exist
 mkdir -p "$DOCS_DIR"
 
-# Get the lastModified timestamp from the nixpkgs node in flake.lock
-# This ensures the report key is based on the nixpkgs version, which is the root of the dependency tree.
+# Get the lastModified timestamp from the main input in flake.lock
+# This ensures the report key is based on the root of the dependency tree.
 if [ -f "flake.lock" ]; then
-    LAST_MODIFIED=$(jq -r '.nodes.nixpkgs.locked.lastModified' flake.lock 2>/dev/null)
+    LAST_MODIFIED=$(jq -r '.nodes.multiverse.locked.lastModified // .nodes.nixpkgs.locked.lastModified' flake.lock 2>/dev/null)
     if [ -n "$LAST_MODIFIED" ] && [ "$LAST_MODIFIED" != "null" ]; then
         # Convert Unix timestamp to ISO 8601 UTC
         if date --version >/dev/null 2>&1; then
@@ -32,9 +32,9 @@ fi
 
 if [ -z "$TIMESTAMP" ]; then
     TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-    echo "Warning: Could not get nixpkgs lastModified from flake.lock, using current time: $TIMESTAMP"
+    echo "Warning: Could not get input lastModified from flake.lock, using current time: $TIMESTAMP"
 else
-    echo "Using timestamp from nixpkgs lastModified: $TIMESTAMP"
+    echo "Using timestamp from flake.lock input lastModified: $TIMESTAMP"
 fi
 
 # Part 1: Process PNG Reports

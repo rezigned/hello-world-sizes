@@ -1,25 +1,32 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     systems.url = "github:nix-systems/default";
   };
 
   outputs =
     {
       self,
-      nixpkgs,
+      multiverse,
       systems,
     }:
     let
       # Language name e.g. "c", "rust", etc.
       name = "nim";
-      eachSystem = nixpkgs.lib.genAttrs (import systems);
+      eachSystem =
+        f:
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f system;
+          }) (import systems)
+        );
     in
     {
       packages = eachSystem (
         system:
         let
-          pkgs = import nixpkgs { inherit system; };
+          pkgs = multiverse.multiverse.${system}.tip;
         in
         {
           # Package name e.g. "c", "rust", etc.

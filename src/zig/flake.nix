@@ -1,23 +1,30 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     systems.url = "github:nix-systems/default";
   };
 
   outputs =
     {
       self,
-      nixpkgs,
+      multiverse,
       systems,
     }:
     let
-      eachSystem = nixpkgs.lib.genAttrs (import systems);
+      eachSystem =
+        f:
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f system;
+          }) (import systems)
+        );
     in
     {
       packages = eachSystem (
         system:
         let
-          pkgs = import nixpkgs { inherit system; };
+          pkgs = multiverse.multiverse.${system}.tip;
         in
         {
           zig = pkgs.stdenv.mkDerivation {
@@ -45,7 +52,7 @@
       #   defaultPackage = self.perSystem."${builtins.currentSystem}";
       #
       #   devShell.default = let
-      #     pkgs = import nixpkgs { system = builtins.currentSystem; };
+      #     pkgs = multiverse.multiverse.${builtins.currentSystem}.tip;
       #   in
       #   pkgs.mkShell {
       #     name = "zig-dev";

@@ -201,19 +201,13 @@
       "arch": "arm64"
     },
     {
+      "language": "asm",
+      "value": 392.0,
+      "version": "3.02",
+      "arch": "amd64"
+    },
+    {
       "language": "zig",
-      "value": 392.0,
-      "version": "0.17.1",
-      "arch": "amd64"
-    },
-    {
-      "language": "odin",
-      "value": 392.0,
-      "version": "dev-2026-12",
-      "arch": "amd64"
-    },
-    {
-      "language": "c (musl)",
       "value": 392.0,
       "version": "0.17.1",
       "arch": "amd64"
@@ -225,15 +219,21 @@
       "arch": "amd64"
     },
     {
-      "language": "rust",
+      "language": "c (musl)",
       "value": 392.0,
-      "version": "1.100.1",
+      "version": "0.17.1",
       "arch": "amd64"
     },
     {
-      "language": "asm",
+      "language": "odin",
       "value": 392.0,
-      "version": "3.02",
+      "version": "dev-2026-12",
+      "arch": "amd64"
+    },
+    {
+      "language": "rust",
+      "value": 392.0,
+      "version": "1.100.1",
       "arch": "amd64"
     },
     {

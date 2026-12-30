@@ -28,6 +28,7 @@ jobs:
   build-reports:
     name: Build reports
     strategy:
+      fail-fast: false
       matrix:
         os:
           - name: ubuntu-24.04-arm

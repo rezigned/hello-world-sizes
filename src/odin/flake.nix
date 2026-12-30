@@ -25,7 +25,10 @@
           # Extra inputs
           inputs =
             {
-              x86_64 = [ pkgs.nasm ];
+              x86_64 = [
+                pkgs.nasm
+                pkgs.llvmPackages.lld
+              ];
               aarch64 = [ pkgs.llvmPackages.lld ];
             }
             ."${arch}" or (throw "Unsupported arch: ${arch}");
@@ -50,7 +53,22 @@
               # See https://gaultier.github.io/blog/odin_and_musl.html
               case "${system}" in
                 x86_64-linux)
-                  odin build main.odin -file -o:size -disable-assert -default-to-nil-allocator -no-crt -no-thread-local -out:hello
+                  # Odin's core:fmt now imports core:sys/posix (and thus libc), which is not compatible with -no-crt.
+                  # Build an object file and link it against musl manually, same as aarch64.
+                  odin build main.odin -file -o:size -disable-assert -default-to-nil-allocator -target=linux_amd64 -build-mode=object
+
+                  # Odin 1.0 no longer emits main.o directly, so we combine all generated objects into one relocatable object.
+                  ld.lld -r *.o -o main.o
+
+                  # Manually link the object file into a statically-linked binary
+                  ld.lld \
+                    ${musl}/lib/crt1.o \
+                    ${musl}/lib/crti.o \
+                    ${musl}/lib/libc.a \
+                    ${musl}/lib/libm.a \
+                    ${musl}/lib/crtn.o \
+                    --sysroot=${musl} \
+                    main.o -o hello -static
                   ;;
 
                 aarch64-linux)

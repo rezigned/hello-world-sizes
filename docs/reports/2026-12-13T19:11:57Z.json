@@ -1,0 +1,270 @@
+{
+  "binary_size": [
+    {
+      "language": "asm",
+      "value": 0.5,
+      "version": "3.02",
+      "arch": "arm64"
+    },
+    {
+      "language": "c (musl)",
+      "value": 6.8125,
+      "version": "0.17.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "zig",
+      "value": 144.390625,
+      "version": "0.17.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "rust",
+      "value": 324.0859375,
+      "version": "1.100.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "odin",
+      "value": 349.5390625,
+      "version": "dev-2026-12",
+      "arch": "arm64"
+    },
+    {
+      "language": "c++ (musl)",
+      "value": 365.0546875,
+      "version": "0.17.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "c (glibc)",
+      "value": 583.671875,
+      "version": "16.2.0",
+      "arch": "arm64"
+    },
+    {
+      "language": "nim",
+      "value": 583.6796875,
+      "version": "2.2.12",
+      "arch": "arm64"
+    },
+    {
+      "language": "v",
+      "value": 904.609375,
+      "version": "0.5.2",
+      "arch": "arm64"
+    },
+    {
+      "language": "go",
+      "value": 1511.8046875,
+      "version": "1.27.4",
+      "arch": "arm64"
+    },
+    {
+      "language": "c++ (glibc)",
+      "value": 1608.0,
+      "version": "16.2.0",
+      "arch": "arm64"
+    },
+    {
+      "language": "c (musl)",
+      "value": 6.2578125,
+      "version": "0.17.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "asm",
+      "value": 8.2890625,
+      "version": "3.02",
+      "arch": "amd64"
+    },
+    {
+      "language": "zig",
+      "value": 146.53125,
+      "version": "0.17.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "odin",
+      "value": 182.296875,
+      "version": "dev-2026-12",
+      "arch": "amd64"
+    },
+    {
+      "language": "c++ (musl)",
+      "value": 351.7109375,
+      "version": "0.17.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "rust",
+      "value": 372.65625,
+      "version": "1.100.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "c (glibc)",
+      "value": 703.96875,
+      "version": "16.2.0",
+      "arch": "amd64"
+    },
+    {
+      "language": "nim",
+      "value": 719.9609375,
+      "version": "2.2.12",
+      "arch": "amd64"
+    },
+    {
+      "language": "v",
+      "value": 1064.8984375,
+      "version": "0.5.2",
+      "arch": "amd64"
+    },
+    {
+      "language": "go",
+      "value": 1487.8671875,
+      "version": "1.27.4",
+      "arch": "amd64"
+    },
+    {
+      "language": "c++ (glibc)",
+      "value": 1836.296875,
+      "version": "16.2.0",
+      "arch": "amd64"
+    }
+  ],
+  "memory_usage": [
+    {
+      "language": "c (glibc)",
+      "value": 532.0,
+      "version": "16.2.0",
+      "arch": "arm64"
+    },
+    {
+      "language": "nim",
+      "value": 532.0,
+      "version": "2.2.12",
+      "arch": "arm64"
+    },
+    {
+      "language": "c (musl)",
+      "value": 532.0,
+      "version": "0.17.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "c++ (musl)",
+      "value": 532.0,
+      "version": "0.17.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "asm",
+      "value": 532.0,
+      "version": "3.02",
+      "arch": "arm64"
+    },
+    {
+      "language": "rust",
+      "value": 532.0,
+      "version": "1.100.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "zig",
+      "value": 532.0,
+      "version": "0.17.1",
+      "arch": "arm64"
+    },
+    {
+      "language": "odin",
+      "value": 532.0,
+      "version": "dev-2026-12",
+      "arch": "arm64"
+    },
+    {
+      "language": "v",
+      "value": 912.0,
+      "version": "0.5.2",
+      "arch": "arm64"
+    },
+    {
+      "language": "c++ (glibc)",
+      "value": 1392.0,
+      "version": "16.2.0",
+      "arch": "arm64"
+    },
+    {
+      "language": "go",
+      "value": 1852.0,
+      "version": "1.27.4",
+      "arch": "arm64"
+    },
+    {
+      "language": "zig",
+      "value": 392.0,
+      "version": "0.17.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "odin",
+      "value": 392.0,
+      "version": "dev-2026-12",
+      "arch": "amd64"
+    },
+    {
+      "language": "c (musl)",
+      "value": 392.0,
+      "version": "0.17.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "c++ (musl)",
+      "value": 392.0,
+      "version": "0.17.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "rust",
+      "value": 392.0,
+      "version": "1.100.1",
+      "arch": "amd64"
+    },
+    {
+      "language": "asm",
+      "value": 392.0,
+      "version": "3.02",
+      "arch": "amd64"
+    },
+    {
+      "language": "nim",
+      "value": 580.0,
+      "version": "2.2.12",
+      "arch": "amd64"
+    },
+    {
+      "language": "c (glibc)",
+      "value": 588.0,
+      "version": "16.2.0",
+      "arch": "amd64"
+    },
+    {
+      "language": "v",
+      "value": 1176.0,
+      "version": "0.5.2",
+      "arch": "amd64"
+    },
+    {
+      "language": "c++ (glibc)",
+      "value": 1524.0,
+      "version": "16.2.0",
+      "arch": "amd64"
+    },
+    {
+      "language": "go",
+      "value": 1876.0,
+      "version": "1.27.4",
+      "arch": "amd64"
+    }
+  ]
+}

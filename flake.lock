@@ -2,8 +2,8 @@
   "nodes": {
     "asm": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -21,8 +21,8 @@
     },
     "c": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -40,8 +40,8 @@
     },
     "cpp": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -59,8 +59,8 @@
     },
     "crystal": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -78,8 +78,8 @@
     },
     "go": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -95,10 +95,25 @@
       },
       "parent": []
     },
+    "multiverse": {
+      "locked": {
+        "lastModified": 1798616432,
+        "narHash": "sha256-cE++YShOw6Dw6v+GJJ4+V3os7gUO2nBQcWmvZqMeyXg=",
+        "owner": "fzakaria",
+        "repo": "nixpkgs-multiverse",
+        "rev": "24aedbd601548bafee56998e8a2ca930f4f4af29",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fzakaria",
+        "repo": "nixpkgs-multiverse",
+        "type": "github"
+      }
+    },
     "nim": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -116,24 +131,24 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1798555731,
+        "narHash": "sha256-L3FzVy5Ykkx7hHbhPXbuKmeta08R90UNctUd+XT9ass=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "rev": "6c59ec34264d197018d9025e28ee7dbfca99c74b",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
     },
     "odin": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -156,8 +171,8 @@
         "cpp": "cpp",
         "crystal": "crystal",
         "go": "go",
+        "multiverse": "multiverse",
         "nim": "nim",
-        "nixpkgs": "nixpkgs",
         "odin": "odin",
         "rust": "rust",
         "systems": "systems",
@@ -167,8 +182,8 @@
     },
     "rust": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "rust-overlay": "rust-overlay",
         "systems": [
@@ -187,9 +202,7 @@
     },
     "rust-overlay": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
         "lastModified": 1797267994,
@@ -222,8 +235,8 @@
     },
     "v": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"
@@ -241,8 +254,8 @@
     },
     "zig": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
+        "multiverse": [
+          "multiverse"
         ],
         "systems": [
           "systems"

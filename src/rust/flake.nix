@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     systems.url = "github:nix-systems/default";
     rust-overlay.url = "github:oxalica/rust-overlay";
   };
@@ -8,20 +8,26 @@
   outputs =
     {
       self,
-      nixpkgs,
+      multiverse,
       systems,
       rust-overlay,
     }:
     let
       name = "rust";
-      eachSystem = nixpkgs.lib.genAttrs (import systems);
+      eachSystem =
+        f:
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f system;
+          }) (import systems)
+        );
     in
     {
       packages = eachSystem (
         system:
         let
-          overlays = [ (import rust-overlay) ];
-          pkgs = import nixpkgs { inherit system overlays; };
+          pkgs = multiverse.multiverse.${system}.tip.extend (import rust-overlay);
 
           # x86_64 or aarch64
           arch = builtins.elemAt (builtins.split "-" system) 0;

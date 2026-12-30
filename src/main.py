@@ -116,13 +116,16 @@ class BinaryAnalyzer:
         self.timestamp = self._get_flake_lock_time()
 
     def _get_flake_lock_time(self) -> str:
-        """Get the lastModified timestamp from nixpkgs in flake.lock (ISO format)."""
+        """Get the lastModified timestamp from the main input in flake.lock (ISO format)."""
         try:
             with open("flake.lock", "r") as f:
                 data = json.load(f)
-                # We use the main 'nixpkgs' node as the reference
-                last_modified = data["nodes"]["nixpkgs"]["locked"]["lastModified"]
-                return datetime.fromtimestamp(last_modified, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                nodes = data["nodes"]
+                # Prefer the multiverse input; keep nixpkgs as a fallback for older locks.
+                for name in ("multiverse", "nixpkgs"):
+                    last_modified = nodes.get(name, {}).get("locked", {}).get("lastModified")
+                    if last_modified is not None:
+                        return datetime.fromtimestamp(last_modified, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         except Exception:
             pass
         return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

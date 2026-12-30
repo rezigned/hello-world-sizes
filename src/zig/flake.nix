@@ -22,7 +22,7 @@
         {
           zig = pkgs.stdenv.mkDerivation {
             pname = "hello-zig";
-            version = "0.13";
+            version = pkgs.zig.version;
             src = ./.;
             nativeBuildInputs = [ pkgs.zig ];
             buildPhase = ''
